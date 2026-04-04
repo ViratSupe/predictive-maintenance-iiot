@@ -2,11 +2,15 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import joblib
+import os
 
 # 1. Load the Brains
-model = joblib.load('rul_model.joblib')
-scaler = joblib.load('scaler.joblib')
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+model_path = os.path.join(BASE_DIR, 'rul_model.joblib')
+scaler_path = os.path.join(BASE_DIR, 'scaler.joblib')
 
+model = joblib.load(model_path)
+scaler = joblib.load(scaler_path)
 # 2. Page Configuration
 st.set_page_config(page_title="Industrial IIoT | Predictive Maintenance", layout="wide")
 
