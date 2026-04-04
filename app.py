@@ -40,9 +40,9 @@ if st.button("Analyze Engine Health"):
     # The scaler only knows about the specific sensor columns it was trained on
     scale_cols = scaler.feature_names_in_
     missing_cols = ['s_1', 's_10', 's_18', 's_19', 'setting_3']
-        for col in missing_cols:
-            if col not in input_data.columns:
-                input_data[col] = 0.0
+    for col in missing_cols:
+        if col not in input_data.columns:
+        input_data[col] = 0.0
     
     # Extract just those columns, scale them, and put them back into input_data
     input_data[scale_cols] = scaler.transform(input_data[scale_cols])
