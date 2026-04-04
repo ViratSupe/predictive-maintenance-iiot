@@ -46,6 +46,8 @@ if st.button("Analyze Engine Health"):
     
     # Extract just those columns, scale them, and put them back into input_data
     input_data[scale_cols] = scaler.transform(input_data[scale_cols])
+    expected_cols = model.feature_names_in_
+    input_data = input_data[expected_cols]
     
     # 4. Predict!
     prediction = model.predict(input_data)[0]
